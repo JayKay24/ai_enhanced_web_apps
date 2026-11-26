@@ -13,6 +13,9 @@
 
 Welcome! This repository is an Nx-based monorepo containing full-stack applications, CLI indexers, and shared libraries demonstrating how to build modern, AI-enhanced web applications using LLMs and generative AI.
 
+> [!TIP]
+> **📚 Engineering Wiki:** Browse the **[GitHub Wiki](https://github.com/JayKay24/ai_enhanced_web_apps/wiki)** for full architecture diagrams, AI/Edge governance rules, API & module catalogs, ADRs, and project history (version-controlled under [`docs/wiki/`](docs/wiki) and validated via `npm run wiki:validate`).
+
 ---
 
 ## 📱 Central Applications
@@ -215,6 +218,10 @@ Nx commands can be prefixed with `npx` or the workspace package manager:
   npm run format:check  # Check formatting without modifying files
   npm run format:write  # Auto-format all supported files in-place
   ```
+- **Validate Wiki Links, Anchors & Markdown**:
+  ```bash
+  npm run wiki:validate  # Verify docs/wiki/ links, GFM anchors, fences & sidebar coverage
+  ```
 
 ### 🪝 Git Pre-Commit Hooks (Husky & lint-staged)
 
@@ -226,6 +233,7 @@ Git pre-commit hooks are enforced using [Husky](https://typicode.github.io/husky
   2. Runs `lint-staged` targeting staged files:
      - Auto-fixes ESLint rules (`eslint --fix`) and formats (`prettier --write`) on staged TypeScript/JavaScript files.
      - Auto-formats (`prettier --write`) on staged JSON, Markdown, HTML, YAML, and CSS files.
+     - Validates `docs/wiki/*.md` and `docs/validate-wiki.mjs` with `node docs/validate-wiki.mjs` whenever Wiki files are staged.
   3. Re-stages formatted modifications automatically before the commit is finalized.
 
 ---
@@ -254,6 +262,10 @@ This monorepo utilizes automated GitHub Actions workflows with `nx affected` to 
    - **Local Commands**:
      - `npm run release:dry-run`: Preview version bump and changelog generation locally without committing or tagging.
      - `npm run release`: Execute local release cycle.
+
+4. **Docs-as-Code GitHub Wiki Synchronization (`.github/workflows/wiki-sync.yml`)**:
+   - **Pull Requests (`main` & `develop`)**: Runs `node docs/validate-wiki.mjs --wiki-dir docs/wiki` whenever `docs/wiki/**`, `docs/validate-wiki.mjs`, or `.github/workflows/wiki-sync.yml` change.
+   - **Push to `main` / `develop` (or `workflow_dispatch`)**: Validates and mirrors `docs/wiki/` via `rsync --delete` to the repository's GitHub Wiki (`ai_enhanced_web_apps.wiki.git`).
 
 ### Required GitHub Repository Secrets
 

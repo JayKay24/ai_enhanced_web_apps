@@ -1,4 +1,5 @@
 {
   "*.{ts,tsx,js,jsx,mjs,cjs}": ["eslint --fix", "prettier --write"],
-  "*.{json,md,yml,yaml,html,css,scss}": ["prettier --write"]
+  "*.{json,md,yml,yaml,html,css,scss}": ["prettier --write"],
+  "docs/{wiki/*.md,validate-wiki.mjs}": ["node docs/validate-wiki.mjs"]
 }

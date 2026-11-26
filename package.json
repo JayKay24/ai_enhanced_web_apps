@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "format:write": "prettier --write .",
     "release": "nx release --skip-publish",
-    "release:dry-run": "nx release --dry-run --skip-publish"
+    "release:dry-run": "nx release --dry-run --skip-publish",
+    "wiki:validate": "node docs/validate-wiki.mjs"
   },
   "private": true,
   "dependencies": {

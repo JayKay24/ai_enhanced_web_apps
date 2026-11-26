@@ -47,6 +47,9 @@ jobs:
         with:
           main-branch-name: main
 
+      - name: Validate Wiki Links & Markdown
+        run: npm run wiki:validate
+
       - name: Run Affected Quality Gates
         run: |
           echo "Running affected verification for base: ${NX_BASE} and head: ${NX_HEAD}"

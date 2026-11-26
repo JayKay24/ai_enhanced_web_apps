@@ -163,18 +163,24 @@ We use Pino via the `@ai-enhanced-web-apps/logger` package.
 
 - **Module Boundaries**: Strictly enforce `@nx/enforce-module-boundaries` rules. Do not bypass via relative path hacks.
 - **JSDoc/TSDoc**: Write/update detailed annotations (`/** ... */`) for all exported functions, classes, and types, focusing on parameters, behavior, exceptions, and usage examples.
-- **Documentation Maintenance**: Always keep the global [README.md](./README.md), individual library/app readmes, and this [AGENTS.md](./AGENTS.md) file up to date whenever new files, configurations, parameters, or architectural patterns are introduced or modified.
+- **Documentation & Wiki Synchronization**: Always keep the global [README.md](./README.md), individual library/app readmes, the canonical GitHub Wiki under `docs/wiki/` (validated via `npm run wiki:validate` / `docs/validate-wiki.mjs`), and this [AGENTS.md](./AGENTS.md) file up to date whenever new files, configurations, parameters, or architectural patterns are introduced or modified:
+  - API routes / Types / MCP tools / Env vars → `docs/wiki/API-and-Module-Catalog.md` & `docs/wiki/AI-Pipelines-and-Governance.md`
+  - Architecture / Apps / Libraries / Proxy / Auth → `docs/wiki/Architecture-Overview.md` & `docs/wiki/Architecture-Decision-Records.md`
+  - Requirements / Testing / CI / Quality Gates → `docs/wiki/Platform-Requirements.md`, `docs/wiki/Testing-and-Quality-Gates.md`, & `docs/wiki/Requirements-Traceability.md`
+  - Milestones / Edge-Case Resolutions → `docs/wiki/Project-History.md` & `docs/wiki/Engineering-Design-Decisions.md`
 - **Pre-Commit Hooks, Commit Message Validation & Formatting**:
   - Husky, `lint-staged`, and Commitlint enforce code quality and commit message conventions (`.husky/pre-commit`, `.husky/commit-msg`, and `commitlint.config.mjs`).
   - Commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `style:`, etc.).
   - Staged TypeScript/JavaScript files are auto-fixed via `eslint --fix` and formatted via `prettier --write`.
   - Staged configuration, markdown, and style files are formatted via `prettier --write`.
+  - Staged Wiki files (`docs/wiki/*.md`, `docs/validate-wiki.mjs`) are validated via `node docs/validate-wiki.mjs`.
   - Whole-monorepo type safety is checked via `tsc --noEmit`.
   - Manual formatting checks can be run via `npm run format:check` and auto-fixed via `npm run format:write`.
 - **CI/CD & Release Pipeline Conventions**:
-  - PR validation runs via `.github/workflows/ci.yml` evaluating `nx affected` across `lint`, `typecheck`, `test`, and `build`.
+  - PR validation runs via `.github/workflows/ci.yml` evaluating `npm run wiki:validate` and `nx affected` across `lint`, `typecheck`, `test`, and `build`.
   - Automated releases and changelog generation run via `.github/workflows/release.yml`: pushes/merges to `main` trigger `nx release` (creating `v{version}` git tags, updating root `CHANGELOG.md`, and publishing GitHub Releases). Manual dry-run triggers are supported via `workflow_dispatch`.
   - Deployments run via `.github/workflows/deploy.yml`: pushes/merges to `main` trigger **Production Deployments** on Vercel (preview deployments disabled).
+  - GitHub Wiki synchronization runs via `.github/workflows/wiki-sync.yml`: validates `docs/wiki/` on PRs to `main` and `develop` and mirrors changes to `ai_enhanced_web_apps.wiki.git` on pushes to `main` and `develop` (plus `workflow_dispatch`).
   - Dynamic secrets in CI are resolved through `Infisical/secrets-action` (using the `prod` environment).
   - Only affected deployable apps (`astra-aviation-rag`, `astra-document-summary`, `astra-interview-assistant`, `astra-mcp-server`) are built and deployed.
 
